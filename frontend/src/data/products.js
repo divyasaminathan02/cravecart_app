@@ -1,0 +1,230 @@
+/**
+ * CraveCart Product Catalogue
+ * Preserves exact original product IDs, categories, INR prices, and verified photography.
+ */
+
+export const FALLBACK_IMAGE =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">' +
+      '<rect width="600" height="400" fill="#F3EADF"/>' +
+      '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5C3220" font-family="Georgia, serif" font-size="28">CraveCart Treat</text>' +
+    '</svg>'
+  );
+
+export const CATEGORIES = ['All', 'Pastries', 'Chocolates', 'Cakes', 'Snacks', 'Beverages'];
+
+export const CATEGORY_DETAILS = [
+  {
+    name: 'Pastries',
+    subtitle: 'Laminated butter & morning bakes',
+    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    name: 'Chocolates',
+    subtitle: '70% Belgian cocoa & truffles',
+    image: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    name: 'Cakes',
+    subtitle: 'Layered ganache & cheesecakes',
+    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    name: 'Snacks',
+    subtitle: 'Savoury bakes & crisp cookies',
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80',
+  },
+  {
+    name: 'Beverages',
+    subtitle: 'Espresso, cold brew & masala chai',
+    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80',
+  },
+];
+
+export const PRODUCTS = [
+  {
+    id: 'pastry-croissant',
+    name: 'Butter Croissant',
+    category: 'Pastries',
+    price: 149,
+    featured: true,
+    bestseller: true,
+    description: 'Flaky, golden-baked French pastry laminated with cultured butter.',
+    ingredients: ['Refined wheat flour', 'Cultured dairy butter', 'Milk', 'Yeast', 'Sugar', 'Salt'],
+    highlights: ['Laminated dough', 'Cultured butter', 'Baked fresh'],
+    image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'pastry-brioche',
+    name: 'Cinnamon Brioche Roll',
+    category: 'Pastries',
+    price: 169,
+    featured: false,
+    bestseller: false,
+    description: 'Soft swirled brioche glazed with warm Ceylon cinnamon sugar.',
+    ingredients: ['Refined wheat flour', 'Dairy butter', 'Ceylon cinnamon', 'Sugar', 'Milk', 'Yeast'],
+    highlights: ['Ceylon cinnamon', 'Soft brioche'],
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'pastry-macarons',
+    name: 'Assorted French Macarons',
+    category: 'Pastries',
+    price: 219,
+    featured: false,
+    bestseller: false,
+    description: 'Crisp almond meringue shells filled with silky cocoa and berry ganache.',
+    ingredients: ['Almond flour', 'Egg whites', 'Icing sugar', 'Cocoa ganache', 'Berry puree'],
+    highlights: ['Almond meringue', 'Cocoa & berry ganache'],
+    image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'choco-belgian-bar',
+    name: 'Belgian Dark Chocolate Bar',
+    category: 'Chocolates',
+    price: 249,
+    featured: true,
+    bestseller: false,
+    description: '70% single-origin dark couverture chocolate with a velvety snap.',
+    ingredients: ['70% cocoa solids', 'Cocoa butter', 'Cane sugar', 'Vanilla extract'],
+    highlights: ['70% dark cocoa', 'Single-origin couverture'],
+    image: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'choco-truffles',
+    name: 'Hazelnut Praline Truffles',
+    category: 'Chocolates',
+    price: 329,
+    featured: true,
+    bestseller: true,
+    description: 'Hand-rolled dark chocolate truffles dusted in roasted cocoa and hazelnut.',
+    ingredients: ['Dark couverture chocolate', 'Roasted hazelnuts', 'Dairy cream', 'Cocoa powder'],
+    highlights: ['Roasted hazelnuts', 'Hand-rolled'],
+    image: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'choco-brownie',
+    name: 'Fudge Walnut Brownie',
+    category: 'Chocolates',
+    price: 189,
+    featured: false,
+    bestseller: false,
+    description: 'Dense, crackle-top dark chocolate brownie studded with toasted walnuts.',
+    ingredients: ['Dark chocolate', 'Dairy butter', 'Toasted walnuts', 'Wheat flour', 'Sugar', 'Cocoa'],
+    highlights: ['Crackle top', 'Toasted walnuts'],
+    image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'cake-truffle',
+    name: 'Signature Chocolate Truffle Cake',
+    category: 'Cakes',
+    price: 549,
+    featured: true,
+    bestseller: true,
+    description: 'Three layers of moist cocoa sponge finished in rich dark ganache.',
+    ingredients: ['Cocoa sponge', 'Dark chocolate ganache', 'Dairy cream', 'Butter', 'Sugar'],
+    highlights: ['3-layer sponge', 'Qualifies for free delivery'],
+    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'cake-cheesecake',
+    name: 'Berry Cream Cheesecake',
+    category: 'Cakes',
+    price: 279,
+    featured: false,
+    bestseller: false,
+    description: 'Baked vanilla bean cheesecake topped with compote of seasonal berries.',
+    ingredients: ['Cream cheese', 'Vanilla bean', 'Biscuit crust', 'Seasonal berry compote', 'Sugar'],
+    highlights: ['Vanilla bean', 'Seasonal berry compote'],
+    image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'cake-red-velvet',
+    name: 'Red Velvet Cream Slice',
+    category: 'Cakes',
+    price: 259,
+    featured: false,
+    bestseller: false,
+    description: 'Velvety crimson cocoa sponge layered with whipped cream cheese frosting.',
+    ingredients: ['Cocoa sponge', 'Buttermilk', 'Cream cheese frosting', 'Wheat flour', 'Sugar'],
+    highlights: ['Whipped cream cheese', 'Cocoa sponge'],
+    image: 'https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'snack-samosa',
+    name: 'Crispy Spiced Samosa Duo',
+    category: 'Snacks',
+    price: 119,
+    featured: false,
+    bestseller: false,
+    description: 'Golden flaky pastry triangles stuffed with spiced potato and green peas.',
+    ingredients: ['Wheat pastry shell', 'Spiced potato', 'Green peas', 'Cumin & coriander'],
+    highlights: ['Savoury classic', 'Crisp pastry'],
+    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'snack-panini',
+    name: 'Grilled Herb & Cheese Panini',
+    category: 'Snacks',
+    price: 219,
+    featured: false,
+    bestseller: false,
+    description: 'Toasted artisan sourdough pressed with mozzarella, cheddar, and basil pesto.',
+    ingredients: ['Artisan sourdough', 'Mozzarella', 'Cheddar', 'Basil pesto', 'Olive oil'],
+    highlights: ['Artisan sourdough', 'Basil pesto'],
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'snack-cookies',
+    name: 'Almond Choco-Chip Cookies',
+    category: 'Snacks',
+    price: 159,
+    featured: false,
+    bestseller: false,
+    description: 'Crisp-edged, chewy cookies loaded with dark chocolate chunks and almonds.',
+    ingredients: ['Wheat flour', 'Dark chocolate chunks', 'Roasted almonds', 'Dairy butter', 'Brown sugar'],
+    highlights: ['Dark chocolate chunks', 'Roasted almonds'],
+    image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'bev-latte',
+    name: 'Velvety Café Latte',
+    category: 'Beverages',
+    price: 179,
+    featured: false,
+    bestseller: true,
+    description: 'Double-shot Arabica espresso poured under silky steamed microfoam.',
+    ingredients: ['100% Arabica espresso', 'Steamed dairy milk'],
+    highlights: ['Double-shot espresso', 'Silky microfoam'],
+    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'bev-cold-brew',
+    name: 'Iced Caramel Cold Brew',
+    category: 'Beverages',
+    price: 199,
+    featured: false,
+    bestseller: false,
+    description: '18-hour slow-steeped cold brew swirled with house-made salted caramel.',
+    ingredients: ['Slow-steeped Arabica coffee', 'Salted caramel syrup', 'Ice'],
+    highlights: ['18-hour steep', 'Salted caramel'],
+    image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'bev-masala-chai',
+    name: 'Spiced Masala Chai',
+    category: 'Beverages',
+    price: 129,
+    featured: false,
+    bestseller: false,
+    description: 'Assam black tea simmered with crushed cardamom, ginger, and cinnamon.',
+    ingredients: ['Assam black tea', 'Dairy milk', 'Cardamom', 'Ginger', 'Cinnamon'],
+    highlights: ['Assam tea', 'Whole spices'],
+    image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80',
+  },
+];
+
+export function formatINR(amount) {
+  return `₹${Number(amount).toLocaleString('en-IN')}`;
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "about-cravecart",
+    "document_name": "About CraveCart (Demonstration Brand)",
+    "category": "About",
+    "source_type": "brand_story",
+    "product_id": null,
+    "content": "CraveCart is a demonstration artisan bakery, chocolatier, and cafe storefront. It showcases a minimal luxury food ordering experience in warm cream and chocolate brown. CraveCart is a fictional demonstration brand: no real commercial bakery operations, real payments, or physical deliveries occur."
+  },
+  {
+    "id": "delivery-policy",
+    "document_name": "Delivery Policy & Charges",
+    "category": "Policy",
+    "source_type": "policy",
+    "product_id": null,
+    "content": "CraveCart charges a standard delivery fee of ₹49 for orders with a subtotal below ₹499. Orders with a subtotal of ₹499 or more qualify for FREE delivery. In the storefront demo, fresh dispatch is listed as 30 minutes."
+  },
+  {
+    "id": "checkout-and-cart",
+    "document_name": "Cart Persistence & Demo Checkout Guide",
+    "category": "FAQ",
+    "source_type": "guide",
+    "product_id": null,
+    "content": "Your shopping cart is saved automatically in your browser using localStorage (key: cravecart_items_v1), so items persist across page reloads. You can add items, increment or decrement quantities, or remove items in the Cart drawer. Demo Checkout collects your full name (at least 2 characters), a 10-digit Indian mobile number starting with 6-9, and a delivery address (at least 10 characters), then generates a demo order ID like CC-123456. No real payment is processed and no login or registration is required."
+  },
+  {
+    "id": "faq-ingredients-allergens",
+    "document_name": "Ingredients & Allergen Policy",
+    "category": "FAQ",
+    "source_type": "faq",
+    "product_id": null,
+    "content": "Each product detail modal displays the available core ingredient information for that item. Because CraveCart is a demonstration catalogue, full allergen cross-contamination certifications are not available. Guests with severe food allergies should not rely on demo ingredient summaries."
+  },
+  {
+    "id": "cat-pastries",
+    "document_name": "Pastries Category Overview",
+    "category": "Pastries",
+    "source_type": "category",
+    "product_id": null,
+    "content": "The Pastries category includes 3 items: Butter Croissant (₹149), Cinnamon Brioche Roll (₹169), and Assorted French Macarons (₹219)."
+  },
+  {
+    "id": "cat-chocolates",
+    "document_name": "Chocolates Category Overview",
+    "category": "Chocolates",
+    "source_type": "category",
+    "product_id": null,
+    "content": "The Chocolates category includes 3 items: Belgian Dark Chocolate Bar (₹249), Hazelnut Praline Truffles (₹329), and Fudge Walnut Brownie (₹189)."
+  },
+  {
+    "id": "cat-cakes",
+    "document_name": "Cakes Category Overview",
+    "category": "Cakes",
+    "source_type": "category",
+    "product_id": null,
+    "content": "The Cakes category includes 3 items: Signature Chocolate Truffle Cake (₹549), Berry Cream Cheesecake (₹279), and Red Velvet Cream Slice (₹259)."
+  },
+  {
+    "id": "cat-snacks",
+    "document_name": "Snacks Category Overview",
+    "category": "Snacks",
+    "source_type": "category",
+    "product_id": null,
+    "content": "The Snacks category includes 3 items: Crispy Spiced Samosa Duo (₹119), Grilled Herb & Cheese Panini (₹219), and Almond Choco-Chip Cookies (₹159)."
+  },
+  {
+    "id": "cat-beverages",
+    "document_name": "Beverages Category Overview",
+    "category": "Beverages",
+    "source_type": "category",
+    "product_id": null,
+    "content": "The Beverages category includes 3 items: Velvety Cafe Latte (₹179), Iced Caramel Cold Brew (₹199), and Spiced Masala Chai (₹129)."
+  },
+  {
+    "id": "prod-pastry-croissant",
+    "document_name": "Butter Croissant",
+    "category": "Pastries",
+    "source_type": "product",
+    "product_id": "pastry-croissant",
+    "content": "Butter Croissant (ID: pastry-croissant) is in the Pastries category and costs ₹149. Description: Flaky, golden-baked French pastry laminated with cultured butter. Available ingredients: Refined wheat flour, Cultured dairy butter, Milk, Yeast, Sugar, Salt."
+  },
+  {
+    "id": "prod-pastry-brioche",
+    "document_name": "Cinnamon Brioche Roll",
+    "category": "Pastries",
+    "source_type": "product",
+    "product_id": "pastry-brioche",
+    "content": "Cinnamon Brioche Roll (ID: pastry-brioche) is in the Pastries category and costs ₹169. Description: Soft swirled brioche glazed with warm Ceylon cinnamon sugar. Available ingredients: Refined wheat flour, Dairy butter, Ceylon cinnamon, Sugar, Milk, Yeast."
+  },
+  {
+    "id": "prod-pastry-macarons",
+    "document_name": "Assorted French Macarons",
+    "category": "Pastries",
+    "source_type": "product",
+    "product_id": "pastry-macarons",
+    "content": "Assorted French Macarons (ID: pastry-macarons) is in the Pastries category and costs ₹219. Description: Crisp almond meringue shells filled with silky cocoa and berry ganache. Available ingredients: Almond flour, Egg whites, Icing sugar, Cocoa ganache, Berry puree."
+  },
+  {
+    "id": "prod-choco-belgian-bar",
+    "document_name": "Belgian Dark Chocolate Bar",
+    "category": "Chocolates",
+    "source_type": "product",
+    "product_id": "choco-belgian-bar",
+    "content": "Belgian Dark Chocolate Bar (ID: choco-belgian-bar) is in the Chocolates category and costs ₹249. Description: 70% single-origin dark couverture chocolate with a velvety snap. Available ingredients: 70% cocoa solids, Cocoa butter, Cane sugar, Vanilla extract."
+  },
+  {
+    "id": "prod-choco-truffles",
+    "document_name": "Hazelnut Praline Truffles",
+    "category": "Chocolates",
+    "source_type": "product",
+    "product_id": "choco-truffles",
+    "content": "Hazelnut Praline Truffles (ID: choco-truffles) is in the Chocolates category and costs ₹329. Description: Hand-rolled dark chocolate truffles dusted in roasted cocoa and hazelnut. Available ingredients: Dark couverture chocolate, Roasted hazelnuts, Dairy cream, Cocoa powder."
+  },
+  {
+    "id": "prod-choco-brownie",
+    "document_name": "Fudge Walnut Brownie",
+    "category": "Chocolates",
+    "source_type": "product",
+    "product_id": "choco-brownie",
+    "content": "Fudge Walnut Brownie (ID: choco-brownie) is in the Chocolates category and costs ₹189. Description: Dense, crackle-top dark chocolate brownie studded with toasted walnuts. Available ingredients: Dark chocolate, Dairy butter, Toasted walnuts, Wheat flour, Sugar, Cocoa."
+  },
+  {
+    "id": "prod-cake-truffle",
+    "document_name": "Signature Chocolate Truffle Cake",
+    "category": "Cakes",
+    "source_type": "product",
+    "product_id": "cake-truffle",
+    "content": "Signature Chocolate Truffle Cake (ID: cake-truffle) is in the Cakes category and costs ₹549. Description: Three layers of moist cocoa sponge finished in rich dark ganache. Available ingredients: Cocoa sponge, Dark chocolate ganache, Dairy cream, Butter, Sugar. Note: At ₹549, this cake qualifies for free delivery."
+  },
+  {
+    "id": "prod-cake-cheesecake",
+    "document_name": "Berry Cream Cheesecake",
+    "category": "Cakes",
+    "source_type": "product",
+    "product_id": "cake-cheesecake",
+    "content": "Berry Cream Cheesecake (ID: cake-cheesecake) is in the Cakes category and costs ₹279. Description: Baked vanilla bean cheesecake topped with compote of seasonal berries. Available ingredients: Cream cheese, Vanilla bean, Biscuit crust, Seasonal berry compote, Sugar."
+  },
+  {
+    "id": "prod-cake-red-velvet",
+    "document_name": "Red Velvet Cream Slice",
+    "category": "Cakes",
+    "source_type": "product",
+    "product_id": "cake-red-velvet",
+    "content": "Red Velvet Cream Slice (ID: cake-red-velvet) is in the Cakes category and costs ₹259. Description: Velvety crimson cocoa sponge layered with whipped cream cheese frosting. Available ingredients: Cocoa sponge, Buttermilk, Cream cheese frosting, Wheat flour, Sugar."
+  },
+  {
+    "id": "prod-snack-samosa",
+    "document_name": "Crispy Spiced Samosa Duo",
+    "category": "Snacks",
+    "source_type": "product",
+    "product_id": "snack-samosa",
+    "content": "Crispy Spiced Samosa Duo (ID: snack-samosa) is in the Snacks category and costs ₹119. Description: Golden flaky pastry triangles stuffed with spiced potato and green peas. Available ingredients: Wheat pastry shell, Spiced potato, Green peas, Cumin & coriander."
+  },
+  {
+    "id": "prod-snack-panini",
+    "document_name": "Grilled Herb & Cheese Panini",
+    "category": "Snacks",
+    "source_type": "product",
+    "product_id": "snack-panini",
+    "content": "Grilled Herb & Cheese Panini (ID: snack-panini) is in the Snacks category and costs ₹219. Description: Toasted artisan sourdough pressed with mozzarella, cheddar, and basil pesto. Available ingredients: Artisan sourdough, Mozzarella, Cheddar, Basil pesto, Olive oil."
+  },
+  {
+    "id": "prod-snack-cookies",
+    "document_name": "Almond Choco-Chip Cookies",
+    "category": "Snacks",
+    "source_type": "product",
+    "product_id": "snack-cookies",
+    "content": "Almond Choco-Chip Cookies (ID: snack-cookies) is in the Snacks category and costs ₹159. Description: Crisp-edged, chewy cookies loaded with dark chocolate chunks and almonds. Available ingredients: Wheat flour, Dark chocolate chunks, Roasted almonds, Dairy butter, Brown sugar."
+  },
+  {
+    "id": "prod-bev-latte",
+    "document_name": "Velvety Cafe Latte",
+    "category": "Beverages",
+    "source_type": "product",
+    "product_id": "bev-latte",
+    "content": "Velvety Cafe Latte (ID: bev-latte) is in the Beverages category and costs ₹179. Description: Double-shot Arabica espresso poured under silky steamed microfoam. Available ingredients: 100% Arabica espresso, Steamed dairy milk."
+  },
+  {
+    "id": "prod-bev-cold-brew",
+    "document_name": "Iced Caramel Cold Brew",
+    "category": "Beverages",
+    "source_type": "product",
+    "product_id": "bev-cold-brew",
+    "content": "Iced Caramel Cold Brew (ID: bev-cold-brew) is in the Beverages category and costs ₹199. Description: 18-hour slow-steeped cold brew swirled with house-made salted caramel. Available ingredients: Slow-steeped Arabica coffee, Salted caramel syrup, Ice."
+  },
+  {
+    "id": "prod-bev-masala-chai",
+    "document_name": "Spiced Masala Chai",
+    "category": "Beverages",
+    "source_type": "product",
+    "product_id": "bev-masala-chai",
+    "content": "Spiced Masala Chai (ID: bev-masala-chai) is in the Beverages category and costs ₹129. Description: Assam black tea simmered with crushed cardamom, ginger, and cinnamon. Available ingredients: Assam black tea, Dairy milk, Cardamom, Ginger, Cinnamon."
+  }
+]
