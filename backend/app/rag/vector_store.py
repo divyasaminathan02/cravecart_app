@@ -1,8 +1,4 @@
-"""
-Stage 4 — Vector Storage
-Lightweight persistent SQLite vector store storing document chunks, metadata,
-and cached dense embedding vectors for fast cosine similarity search.
-"""
+"""Stage 4 — Lightweight Persistent Vector Database (SQLite + NumPy)."""
 
 from __future__ import annotations
 
@@ -13,16 +9,14 @@ from typing import Any
 
 import numpy as np
 
-from rag.processor import ProcessedChunk
-
-DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "data" / "vectors.sqlite"
+from app.rag.chunker import DocumentChunk
 
 
 class SQLiteVectorStore:
-    """Persistent lightweight vector store backed by SQLite + NumPy."""
+    """Persistent vector store backed by SQLite with cosine similarity search."""
 
-    def __init__(self, db_path: Path | str = DEFAULT_DB_PATH) -> None:
-        self.db_path = Path(db_path)
+    def __init__(self, db_path: Path) -> None:
+        self.db_path = db_path
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_schema()
 
@@ -37,10 +31,10 @@ class SQLiteVectorStore:
                 """
                 CREATE TABLE IF NOT EXISTS chunks (
                     chunk_id TEXT PRIMARY KEY,
-                    document_name TEXT NOT NULL,
-                    product_id TEXT,
+                    title TEXT NOT NULL,
                     category TEXT NOT NULL,
                     source_type TEXT NOT NULL,
+                    product_id TEXT,
                     text TEXT NOT NULL,
                     embedding_json TEXT NOT NULL
                 )
@@ -48,29 +42,28 @@ class SQLiteVectorStore:
             )
             conn.commit()
 
-    def upsert_chunks(self, chunks: list[ProcessedChunk], embeddings: np.ndarray) -> int:
-        """Replace stored chunks with freshly embedded chunks."""
+    def replace_all(self, chunks: list[DocumentChunk], embeddings: np.ndarray) -> int:
         if len(chunks) != len(embeddings):
-            raise ValueError("Chunks and embeddings length mismatch.")
+            raise ValueError("Chunks and embeddings count mismatch.")
 
         with self._connect() as conn:
             conn.execute("DELETE FROM chunks")
             rows = [
                 (
-                    chunk.chunk_id,
-                    chunk.document_name,
-                    chunk.product_id,
-                    chunk.category,
-                    chunk.source_type,
-                    chunk.text,
+                    c.chunk_id,
+                    c.title,
+                    c.category,
+                    c.source_type,
+                    c.product_id,
+                    c.text,
                     json.dumps(embeddings[i].tolist()),
                 )
-                for i, chunk in enumerate(chunks)
+                for i, c in enumerate(chunks)
             ]
             conn.executemany(
                 """
                 INSERT INTO chunks (
-                    chunk_id, document_name, product_id, category, source_type, text, embedding_json
+                    chunk_id, title, category, source_type, product_id, text, embedding_json
                 ) VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
                 rows,
@@ -83,25 +76,17 @@ class SQLiteVectorStore:
             row = conn.execute("SELECT COUNT(*) AS cnt FROM chunks").fetchone()
             return int(row["cnt"]) if row else 0
 
-    def list_sources(self) -> list[dict[str, Any]]:
-        with self._connect() as conn:
-            rows = conn.execute(
-                "SELECT chunk_id, document_name, product_id, category, source_type FROM chunks ORDER BY rowid"
-            ).fetchall()
-            return [dict(row) for row in rows]
-
     def search(
         self,
         query_embedding: np.ndarray,
         top_k: int = 4,
         category_filter: str | None = None,
     ) -> list[dict[str, Any]]:
-        """Perform cosine similarity search with optional category metadata filtering."""
-        query_norm = float(np.linalg.norm(query_embedding))
-        if query_norm == 0.0:
+        q_norm = float(np.linalg.norm(query_embedding))
+        if q_norm == 0.0:
             return []
 
-        sql = "SELECT chunk_id, document_name, product_id, category, source_type, text, embedding_json FROM chunks"
+        sql = "SELECT chunk_id, title, category, source_type, product_id, text, embedding_json FROM chunks"
         params: tuple[Any, ...] = ()
         if category_filter:
             sql += " WHERE LOWER(category) = LOWER(?)"
@@ -110,22 +95,22 @@ class SQLiteVectorStore:
         with self._connect() as conn:
             rows = conn.execute(sql, params).fetchall()
 
-        results: list[dict[str, Any]] = []
+        scored: list[dict[str, Any]] = []
         for row in rows:
             vec = np.array(json.loads(row["embedding_json"]), dtype=np.float32)
-            denom = query_norm * float(np.linalg.norm(vec))
+            denom = q_norm * float(np.linalg.norm(vec))
             score = float(np.dot(query_embedding, vec) / denom) if denom > 0.0 else 0.0
-            results.append(
+            scored.append(
                 {
                     "chunkId": row["chunk_id"],
-                    "title": row["document_name"],
-                    "productId": row["product_id"],
+                    "title": row["title"],
                     "category": row["category"],
                     "sourceType": row["source_type"],
-                    "text": row["text"],
+                    "productId": row["product_id"],
+                    "snippet": row["text"],
                     "score": round(score, 4),
                 }
             )
 
-        results.sort(key=lambda item: item["score"], reverse=True)
-        return results[:top_k]
+        scored.sort(key=lambda item: item["score"], reverse=True)
+        return scored[:top_k]

@@ -7,9 +7,10 @@ import CartDrawer from './components/CartDrawer';
 import Chatbot from './components/Chatbot';
 import Home from './pages/Home';
 import Menu from './pages/Menu';
+import Offers from './pages/Offers';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import AIChat from './pages/AIChat';
+import Wishlist from './pages/Wishlist';
 
 function AppShell() {
   const [chatOpen, setChatOpen] = useState(false);
@@ -23,16 +24,16 @@ function AppShell() {
         <Routes>
           <Route path="/" element={<Home onOpenChatbot={() => setChatOpen(true)} />} />
           <Route path="/menu" element={<Menu />} />
+          <Route path="/offers" element={<Offers />} />
           <Route path="/about" element={<About onOpenChatbot={() => setChatOpen(true)} />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/ai-chat" element={<AIChat />} />
+          <Route path="/wishlist" element={<Wishlist />} />
         </Routes>
       </main>
 
       <Footer />
       <CartDrawer />
       <Chatbot
-        mode="floating"
         isOpen={chatOpen}
         onOpen={() => setChatOpen(true)}
         onClose={() => setChatOpen(false)}

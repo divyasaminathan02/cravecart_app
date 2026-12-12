@@ -5,16 +5,21 @@ import { CATEGORIES, PRODUCTS } from '../data/products';
 import ProductGrid from '../components/ProductGrid';
 import ProductDetailModal from '../components/ProductDetailModal';
 import FlashCard from '../components/FlashCard';
+import { useCart } from '../context/CartContext';
 
 export default function Menu() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { recentlyViewed, recordViewed } = useCart();
+
   const initialCat = searchParams.get('category') || 'All';
+  const initialSearch = searchParams.get('search') || '';
+  const initialSort = searchParams.get('sort') || 'default';
 
   const [activeCategory, setActiveCategory] = useState(
     CATEGORIES.includes(initialCat) ? initialCat : 'All'
   );
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState('default');
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
+  const [sortBy, setSortBy] = useState(initialSort);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
   useEffect(() => {
@@ -22,15 +27,27 @@ export default function Menu() {
     if (paramCat && CATEGORIES.includes(paramCat)) {
       setActiveCategory(paramCat);
     }
+    const paramSearch = searchParams.get('search');
+    if (paramSearch !== null) {
+      setSearchQuery(paramSearch);
+    }
+    const paramSort = searchParams.get('sort');
+    if (paramSort) {
+      setSortBy(paramSort);
+    }
   }, [searchParams]);
+
+  const handleOpenDetails = (product) => {
+    recordViewed(product.id);
+    setSelectedProduct(product);
+  };
 
   const handleCategoryChange = (cat) => {
     setActiveCategory(cat);
-    if (cat === 'All') {
-      setSearchParams({});
-    } else {
-      setSearchParams({ category: cat });
-    }
+    const next = new URLSearchParams(searchParams);
+    if (cat === 'All') next.delete('category');
+    else next.set('category', cat);
+    setSearchParams(next);
   };
 
   const filteredProducts = useMemo(() => {
@@ -50,17 +67,18 @@ export default function Menu() {
       );
     }
 
-    if (sortBy === 'price-asc') {
-      return [...list].sort((a, b) => a.price - b.price);
-    }
-    if (sortBy === 'price-desc') {
-      return [...list].sort((a, b) => b.price - a.price);
-    }
-    if (sortBy === 'name-asc') {
-      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    if (sortBy === 'price-asc') return [...list].sort((a, b) => a.price - b.price);
+    if (sortBy === 'price-desc') return [...list].sort((a, b) => b.price - a.price);
+    if (sortBy === 'popular') {
+      return [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0));
     }
     return list;
   }, [activeCategory, searchQuery, sortBy]);
+
+  const recentProducts = recentlyViewed
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter(Boolean)
+    .slice(0, 3);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -74,12 +92,10 @@ export default function Menu() {
           </h1>
         </div>
         <p className="text-sm font-semibold text-muted" aria-live="polite">
-          Showing {filteredProducts.length}{' '}
-          {activeCategory === 'All' ? 'items' : activeCategory}
+          Showing {filteredProducts.length} {activeCategory === 'All' ? 'items' : activeCategory}
         </p>
       </div>
 
-      {/* Search, Category Filters & Sorting */}
       <div className="mb-8 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
@@ -101,9 +117,9 @@ export default function Menu() {
             className="rounded-full border border-borderSoft bg-white px-4 py-2.5 text-sm font-semibold text-choco-dark outline-none focus:border-choco"
           >
             <option value="default">Sort: Featured Order</option>
+            <option value="popular">Sort: Popularity</option>
             <option value="price-asc">Price: Low to High</option>
             <option value="price-desc">Price: High to Low</option>
-            <option value="name-asc">Name: A to Z</option>
           </select>
         </div>
 
@@ -129,29 +145,24 @@ export default function Menu() {
         </div>
       </div>
 
-      <ProductGrid products={filteredProducts} onOpenDetails={setSelectedProduct} />
+      <ProductGrid products={filteredProducts} onOpenDetails={handleOpenDetails} />
 
-      {/* Quick-Reference FlashCards */}
-      <section className="mt-16 border-t border-borderSoft pt-12">
-        <div className="mb-6">
-          <span className="text-xs font-bold uppercase tracking-widest text-caramel">
-            Quick Highlights
-          </span>
-          <h2 className="mt-1 font-display text-2xl font-bold text-choco-dark">
-            Tasting &amp; Ingredient Flashcards
+      {recentProducts.length > 0 && (
+        <section className="mt-14 border-t border-borderSoft pt-10">
+          <h2 className="mb-5 font-display text-2xl font-bold text-choco-dark">
+            Recently Viewed
           </h2>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-3">
-          {PRODUCTS.filter((p) => p.bestseller).slice(0, 3).map((product) => (
-            <FlashCard
-              key={product.id}
-              product={product}
-              onOpenDetails={setSelectedProduct}
-            />
-          ))}
-        </div>
-      </section>
+          <div className="grid gap-4 md:grid-cols-3">
+            {recentProducts.map((product) => (
+              <FlashCard
+                key={product.id}
+                product={product}
+                onOpenDetails={handleOpenDetails}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       <ProductDetailModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
     </div>

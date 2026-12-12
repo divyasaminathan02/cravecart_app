@@ -21,10 +21,10 @@ __pycache__/
 .pytest_cache/
 
 # Local vector databases & caches
-backend/data/*.sqlite
-backend/data/*.sqlite3
-backend/data/*.db
-backend/data/*.pkl
+*.sqlite
+*.sqlite3
+*.db
+*.pkl
 chroma_db/
 *.tmp
 *.log

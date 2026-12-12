@@ -1,0 +1,200 @@
+{
+  "offers": [
+    {
+      "code": "CRAVE10",
+      "description": "10% off on orders with subtotal ₹299 or more",
+      "min_subtotal": 299,
+      "type": "percent",
+      "value": 10
+    },
+    {
+      "code": "SWEET50",
+      "description": "Flat ₹50 off on orders with subtotal ₹499 or more",
+      "min_subtotal": 499,
+      "type": "flat",
+      "value": 50
+    }
+  ],
+  "products": [
+    {
+      "id": "pastry-croissant",
+      "name": "Butter Croissant",
+      "category": "Pastries",
+      "price": 149,
+      "popular": true,
+      "bestseller": true,
+      "new_arrival": false,
+      "rating": 4.9,
+      "description": "Flaky, golden-baked French pastry laminated with cultured butter.",
+      "ingredients": ["Refined wheat flour", "Cultured dairy butter", "Milk", "Yeast", "Sugar", "Salt"]
+    },
+    {
+      "id": "pastry-brioche",
+      "name": "Cinnamon Brioche Roll",
+      "category": "Pastries",
+      "price": 169,
+      "popular": true,
+      "bestseller": false,
+      "new_arrival": false,
+      "rating": 4.7,
+      "description": "Soft swirled brioche glazed with warm Ceylon cinnamon sugar.",
+      "ingredients": ["Refined wheat flour", "Dairy butter", "Ceylon cinnamon", "Sugar", "Milk", "Yeast"]
+    },
+    {
+      "id": "pastry-macarons",
+      "name": "Assorted French Macarons",
+      "category": "Pastries",
+      "price": 219,
+      "popular": false,
+      "bestseller": false,
+      "new_arrival": true,
+      "rating": 4.8,
+      "description": "Crisp almond meringue shells filled with silky cocoa and berry ganache.",
+      "ingredients": ["Almond flour", "Egg whites", "Icing sugar", "Cocoa ganache", "Berry puree"]
+    },
+    {
+      "id": "choco-belgian-bar",
+      "name": "Belgian Dark Chocolate Bar",
+      "category": "Chocolates",
+      "price": 249,
+      "popular": true,
+      "bestseller": false,
+      "new_arrival": false,
+      "rating": 4.8,
+      "description": "70% single-origin dark couverture chocolate with a velvety snap.",
+      "ingredients": ["70% cocoa solids", "Cocoa butter", "Cane sugar", "Vanilla extract"]
+    },
+    {
+      "id": "choco-truffles",
+      "name": "Hazelnut Praline Truffles",
+      "category": "Chocolates",
+      "price": 329,
+      "popular": true,
+      "bestseller": true,
+      "new_arrival": false,
+      "rating": 4.9,
+      "description": "Hand-rolled dark chocolate truffles dusted in roasted cocoa and hazelnut.",
+      "ingredients": ["Dark couverture chocolate", "Roasted hazelnuts", "Dairy cream", "Cocoa powder"]
+    },
+    {
+      "id": "choco-brownie",
+      "name": "Fudge Walnut Brownie",
+      "category": "Chocolates",
+      "price": 189,
+      "popular": false,
+      "bestseller": false,
+      "new_arrival": true,
+      "rating": 4.7,
+      "description": "Dense, crackle-top dark chocolate brownie studded with toasted walnuts.",
+      "ingredients": ["Dark chocolate", "Dairy butter", "Toasted walnuts", "Wheat flour", "Sugar", "Cocoa"]
+    },
+    {
+      "id": "cake-truffle",
+      "name": "Signature Chocolate Truffle Cake",
+      "category": "Cakes",
+      "price": 549,
+      "popular": true,
+      "bestseller": true,
+      "new_arrival": false,
+      "rating": 5.0,
+      "description": "Three layers of moist cocoa sponge finished in rich dark ganache.",
+      "ingredients": ["Cocoa sponge", "Dark chocolate ganache", "Dairy cream", "Butter", "Sugar"]
+    },
+    {
+      "id": "cake-cheesecake",
+      "name": "Berry Cream Cheesecake",
+      "category": "Cakes",
+      "price": 279,
+      "popular": false,
+      "bestseller": false,
+      "new_arrival": true,
+      "rating": 4.8,
+      "description": "Baked vanilla bean cheesecake topped with compote of seasonal berries.",
+      "ingredients": ["Cream cheese", "Vanilla bean", "Biscuit crust", "Seasonal berry compote", "Sugar"]
+    },
+    {
+      "id": "cake-red-velvet",
+      "name": "Red Velvet Cream Slice",
+      "category": "Cakes",
+      "price": 259,
+      "popular": false,
+      "bestseller": false,
+      "new_arrival": false,
+      "rating": 4.6,
+      "description": "Velvety crimson cocoa sponge layered with whipped cream cheese frosting.",
+      "ingredients": ["Cocoa sponge", "Buttermilk", "Cream cheese frosting", "Wheat flour", "Sugar"]
+    },
+    {
+      "id": "snack-samosa",
+      "name": "Crispy Spiced Samosa Duo",
+      "category": "Snacks",
+      "price": 119,
+      "popular": true,
+      "bestseller": false,
+      "new_arrival": false,
+      "rating": 4.6,
+      "description": "Golden flaky pastry triangles stuffed with spiced potato and green peas.",
+      "ingredients": ["Wheat pastry shell", "Spiced potato", "Green peas", "Cumin & coriander"]
+    },
+    {
+      "id": "snack-panini",
+      "name": "Grilled Herb & Cheese Panini",
+      "category": "Snacks",
+      "price": 219,
+      "popular": false,
+      "bestseller": false,
+      "new_arrival": true,
+      "rating": 4.7,
+      "description": "Toasted artisan sourdough pressed with mozzarella, cheddar, and basil pesto.",
+      "ingredients": ["Artisan sourdough", "Mozzarella", "Cheddar", "Basil pesto", "Olive oil"]
+    },
+    {
+      "id": "snack-cookies",
+      "name": "Almond Choco-Chip Cookies",
+      "category": "Snacks",
+      "price": 159,
+      "popular": false,
+      "bestseller": false,
+      "new_arrival": false,
+      "rating": 4.8,
+      "description": "Crisp-edged, chewy cookies loaded with dark chocolate chunks and almonds.",
+      "ingredients": ["Wheat flour", "Dark chocolate chunks", "Roasted almonds", "Dairy butter", "Brown sugar"]
+    },
+    {
+      "id": "bev-latte",
+      "name": "Velvety Cafe Latte",
+      "category": "Beverages",
+      "price": 179,
+      "popular": true,
+      "bestseller": true,
+      "new_arrival": false,
+      "rating": 4.9,
+      "description": "Double-shot Arabica espresso poured under silky steamed microfoam.",
+      "ingredients": ["100% Arabica espresso", "Steamed dairy milk"]
+    },
+    {
+      "id": "bev-cold-brew",
+      "name": "Iced Caramel Cold Brew",
+      "category": "Beverages",
+      "price": 199,
+      "popular": false,
+      "bestseller": false,
+      "new_arrival": true,
+      "rating": 4.8,
+      "description": "18-hour slow-steeped cold brew swirled with house-made salted caramel.",
+      "ingredients": ["Slow-steeped Arabica coffee", "Salted caramel syrup", "Ice"]
+    },
+    {
+      "id": "bev-masala-chai",
+      "name": "Spiced Masala Chai",
+      "category": "Beverages",
+      "price": 129,
+      "popular": true,
+      "bestseller": false,
+      "new_arrival": false,
+      "rating": 4.7,
+      "description": "Assam black tea simmered with crushed cardamom, ginger, and cinnamon.",
+      "ingredients": ["Assam black tea", "Dairy milk", "Cardamom", "Ginger", "Cinnamon"]
+    }
+  ]
+}

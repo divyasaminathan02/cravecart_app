@@ -1,0 +1,27 @@
+[
+  {
+    "id": "faq-delivery",
+    "question": "What are the delivery charges and how do I get free delivery?",
+    "answer": "Standard delivery is ₹49 for orders below ₹499. You get FREE delivery when your order subtotal is ₹499 or more."
+  },
+  {
+    "id": "faq-coupons",
+    "question": "What coupon codes or special offers are available?",
+    "answer": "You can apply CRAVE10 for 10% off orders of ₹299 or more, or SWEET50 for flat ₹50 off orders of ₹499 or more."
+  },
+  {
+    "id": "faq-allergens",
+    "question": "Where can I check ingredients and allergen information?",
+    "answer": "Open any product detail view to see its listed core ingredients. Because CraveCart is a demonstration catalogue, full allergen cross-contamination certifications are not available; guests with severe allergies should not rely on demo summaries."
+  },
+  {
+    "id": "faq-payment",
+    "question": "Does CraveCart process real payments?",
+    "answer": "No. CraveCart uses a Demo Checkout only. No real card, UPI, or bank payment is collected, and no real order is dispatched."
+  },
+  {
+    "id": "faq-tracking",
+    "question": "How do wishlist, order history, and demo order tracking work?",
+    "answer": "Wishlist items, cart items, and past demo orders are saved locally in your browser via localStorage. After placing a demo order, you receive a Demo Order ID (CC-XXXXXX) that you can view in the Order History & Demo Tracking section."
+  }
+]

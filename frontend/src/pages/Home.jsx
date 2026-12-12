@@ -1,39 +1,63 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Sparkles, ShieldCheck, Clock, Award } from 'lucide-react';
+import { Star, Tag, Mail } from 'lucide-react';
 import Hero from '../components/Hero';
 import CategoryCard from '../components/CategoryCard';
 import ProductCard from '../components/ProductCard';
 import ProductDetailModal from '../components/ProductDetailModal';
-import RecommendationCard from '../components/RecommendationCard';
-import { CATEGORY_DETAILS, PRODUCTS } from '../data/products';
+import { CATEGORY_DETAILS, OFFERS, PRODUCTS } from '../data/products';
+import { useCart } from '../context/CartContext';
+
+const REVIEWS = [
+  { name: 'Ananya R.', item: 'Butter Croissant', text: 'Flaky layers and warm cultured butter flavour—feels straight out of a Parisian patisserie.' },
+  { name: 'Rohan K.', item: 'Signature Chocolate Truffle Cake', text: 'Rich 70% ganache without being overly sweet. Unlocked free delivery automatically too.' },
+  { name: 'Meera S.', item: 'Iced Caramel Cold Brew', text: 'Smooth 18-hour cold brew with just the right touch of salted caramel.' },
+];
 
 export default function Home({ onOpenChatbot }) {
   const navigate = useNavigate();
+  const { showToast, recordViewed } = useCart();
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [newsletterEmail, setNewsletterEmail] = useState('');
 
-  const featuredProducts = PRODUCTS.filter((p) => p.featured);
-  const bestsellerProducts = PRODUCTS.filter((p) => p.bestseller);
+  const handleOpenDetails = (product) => {
+    recordViewed(product.id);
+    setSelectedProduct(product);
+  };
+
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newsletterEmail.trim())) {
+      showToast('Please enter a valid email address.');
+      return;
+    }
+    showToast('Subscribed to CraveCart demo updates!');
+    setNewsletterEmail('');
+  };
+
+  const popularProducts = PRODUCTS.filter((p) => p.popular).slice(0, 3);
+  const bestsellers = PRODUCTS.filter((p) => p.bestseller);
+  const newArrivals = PRODUCTS.filter((p) => p.newArrival).slice(0, 3);
 
   return (
     <div>
       <Hero onOpenChatbot={onOpenChatbot} />
 
-      {/* Category Discovery Grid */}
+      {/* Featured Food Collections */}
       <section className="border-t border-borderSoft bg-cream py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-caramel">
-                Browse by Craft
+                Featured Collections
               </span>
               <h2 className="mt-1 font-display text-3xl font-bold text-choco-dark">
-                Explore Our Categories
+                Browse by Category
               </h2>
             </div>
-            <p className="text-sm text-muted">
-              Select a category to jump straight to its freshly prepared treats.
-            </p>
+            <Link to="/menu" className="text-sm font-semibold text-choco-mid underline decoration-caramel underline-offset-4">
+              Explore Full Menu &rarr;
+            </Link>
           </div>
 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -49,151 +73,150 @@ export default function Home({ onOpenChatbot }) {
         </div>
       </section>
 
-      {/* Featured & Bestsellers */}
-      <section className="border-y border-borderSoft bg-cream-alt py-16">
+      {/* Best Sellers */}
+      <section className="border-y border-borderSoft bg-cream-alt py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-caramel">
-                House Favourites
+                Most Loved
               </span>
               <h2 className="mt-1 font-display text-3xl font-bold text-choco-dark">
-                Featured Creations
+                Best Sellers
               </h2>
             </div>
-            <Link
-              to="/menu"
-              className="text-sm font-semibold text-choco-mid underline decoration-caramel underline-offset-4 hover:text-choco-dark"
-            >
-              View Full Menu &rarr;
+            <Link to="/menu?sort=popular" className="text-sm font-semibold text-choco-mid underline decoration-caramel underline-offset-4">
+              Sort by Popularity &rarr;
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {bestsellers.map((product) => (
+              <ProductCard key={product.id} product={product} onOpenDetails={handleOpenDetails} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Popular Dishes & New Arrivals */}
+      <section className="bg-cream py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-8">
+            <span className="text-xs font-bold uppercase tracking-widest text-caramel">
+              Freshly Baked
+            </span>
+            <h2 className="mt-1 font-display text-3xl font-bold text-choco-dark">
+              Popular Dishes &amp; New Arrivals
+            </h2>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[...popularProducts, ...newArrivals]
+              .filter((p, idx, arr) => arr.findIndex((x) => x.id === p.id) === idx)
+              .slice(0, 6)
+              .map((product) => (
+                <ProductCard key={product.id} product={product} onOpenDetails={handleOpenDetails} />
+              ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Special Offers */}
+      <section className="border-y border-borderSoft bg-cream-alt py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-caramel">
+                Special Offers
+              </span>
+              <h2 className="mt-1 font-display text-3xl font-bold text-choco-dark">
+                Save on Your Cravings
+              </h2>
+            </div>
+            <Link to="/offers" className="text-sm font-semibold text-choco-mid underline decoration-caramel underline-offset-4">
+              View All Offers &rarr;
             </Link>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onOpenDetails={setSelectedProduct}
-              />
+          <div className="grid gap-6 md:grid-cols-2">
+            {OFFERS.map((offer) => (
+              <div key={offer.code} className="flex flex-col justify-between rounded-2xl border border-borderSoft bg-white p-6 shadow-sm">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff3e6] px-3 py-1 text-xs font-bold text-[#b8631a]">
+                    <Tag className="h-3.5 w-3.5" />
+                    Code: {offer.code}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl font-bold text-choco-dark">{offer.title}</h3>
+                  <p className="mt-1.5 text-sm text-muted">{offer.description}</p>
+                </div>
+                <Link
+                  to="/offers"
+                  className="mt-5 inline-block self-start rounded-full bg-choco px-5 py-2 text-xs font-semibold text-cream hover:bg-choco-dark"
+                >
+                  Use Offer
+                </Link>
+              </div>
             ))}
           </div>
-
-          <div className="mt-12">
-            <h3 className="mb-4 font-display text-2xl font-bold text-choco-dark">
-              Customer Bestsellers
-            </h3>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {bestsellerProducts.map((product) => (
-                <RecommendationCard
-                  key={product.id}
-                  product={product}
-                  label="Bestseller"
-                />
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Customer Experience Highlights */}
+      {/* Customer Reviews */}
       <section className="bg-cream py-14">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-3">
-          <div className="rounded-2xl border border-borderSoft bg-white p-6 shadow-sm">
-            <Award className="h-6 w-6 text-caramel" />
-            <h3 className="mt-3 font-display text-xl font-bold text-choco-dark">Small-Batch Craft</h3>
-            <p className="mt-1.5 text-sm text-muted">
-              15 curated treats across Pastries, Chocolates, Cakes, Snacks, and Beverages with transparent INR pricing.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-borderSoft bg-white p-6 shadow-sm">
-            <Clock className="h-6 w-6 text-caramel" />
-            <h3 className="mt-3 font-display text-xl font-bold text-choco-dark">Clear Delivery Rules</h3>
-            <p className="mt-1.5 text-sm text-muted">
-              Standard delivery is ₹49 and automatically becomes FREE on orders of ₹499 or more.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-borderSoft bg-white p-6 shadow-sm">
-            <ShieldCheck className="h-6 w-6 text-caramel" />
-            <h3 className="mt-3 font-display text-xl font-bold text-choco-dark">Safe Demo Checkout</h3>
-            <p className="mt-1.5 text-sm text-muted">
-              Cart state persists in localStorage with instant validation and a simulated demo order confirmation.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Brand Story Preview */}
-      <section className="border-t border-borderSoft bg-cream-alt py-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 md:grid-cols-2">
-          <div className="aspect-[4/3] overflow-hidden rounded-3xl border-[6px] border-white shadow-md">
-            <img
-              src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"
-              alt="Warm cinnamon brioche rolls on an artisan table"
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-caramel">
-              About CraveCart (Demo Brand)
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold text-choco-dark">
-              Minimal Luxury Meets Honest Hospitality
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-              CraveCart is a demonstration artisan bakery and chocolatier storefront designed around calm, unhurried browsing. Explore our ingredient philosophy, craftsmanship, and transparent demo policies.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                to="/about"
-                className="rounded-full bg-choco px-6 py-2.5 text-sm font-semibold text-cream transition hover:bg-choco-dark"
-              >
-                Read Our Story
-              </Link>
-              <Link
-                to="/contact"
-                className="rounded-full border border-choco px-6 py-2.5 text-sm font-semibold text-choco transition hover:bg-white"
-              >
-                Delivery &amp; FAQ
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* AI Assistant Entry Point */}
-      <section className="border-t border-borderSoft bg-cream py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-borderSoft bg-white p-8 shadow-sm md:flex-row md:items-center">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-caramel">
-                <Sparkles className="h-3.5 w-3.5" />
-                Grounded RAG Assistant
-              </span>
-              <h2 className="mt-1.5 font-display text-3xl font-bold text-choco-dark">
-                Have Questions? Ask CraveCart AI
-              </h2>
-              <p className="mt-2 max-w-xl text-sm text-muted">
-                Query our verified knowledge base for product ingredients, INR pricing, category details, delivery charges, and demo checkout steps—with source citations.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={onOpenChatbot}
-                className="rounded-full bg-choco px-6 py-3 text-sm font-semibold text-cream transition hover:bg-choco-dark"
-              >
-                Open Quick Chat
-              </button>
-              <Link
-                to="/ai-chat"
-                className="rounded-full border border-borderSoft bg-cream px-6 py-3 text-sm font-semibold text-choco transition hover:border-caramel"
-              >
-                Full AI Page
-              </Link>
-            </div>
+          <div className="mb-8 text-center">
+            <span className="text-xs font-bold uppercase tracking-widest text-caramel">
+              Demo Showcase Reviews
+            </span>
+            <h2 className="mt-1 font-display text-3xl font-bold text-choco-dark">
+              What Guests Love
+            </h2>
           </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {REVIEWS.map((rev) => (
+              <article key={rev.name} className="rounded-2xl border border-borderSoft bg-white p-6 shadow-sm">
+                <div className="mb-3 flex gap-1 text-caramel">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
+                </div>
+                <p className="text-sm leading-relaxed text-muted">&ldquo;{rev.text}&rdquo;</p>
+                <div className="mt-4 border-t border-cream-alt pt-3 text-xs">
+                  <strong className="text-choco-dark">{rev.name}</strong>
+                  <span className="text-muted"> &bull; {rev.item}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <section className="border-t border-borderSoft bg-cream-alt py-14">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <Mail className="mx-auto h-7 w-7 text-caramel" />
+          <h2 className="mt-3 font-display text-3xl font-bold text-choco-dark">
+            Fresh-Out-of-the-Oven Updates
+          </h2>
+          <p className="mt-2 text-sm text-muted">
+            Join our demo newsletter for seasonal menu highlights and coupon alerts.
+          </p>
+          <form onSubmit={handleNewsletterSubmit} className="mx-auto mt-6 flex max-w-md flex-col gap-3 sm:flex-row">
+            <input
+              type="email"
+              value={newsletterEmail}
+              onChange={(e) => setNewsletterEmail(e.target.value)}
+              placeholder="you@example.com"
+              aria-label="Newsletter email address"
+              className="flex-1 rounded-full border border-borderSoft bg-white px-5 py-3 text-sm outline-none focus:border-choco"
+            />
+            <button
+              type="submit"
+              className="rounded-full bg-choco px-6 py-3 text-sm font-semibold text-cream transition hover:bg-choco-dark"
+            >
+              Subscribe
+            </button>
+          </form>
         </div>
       </section>
 

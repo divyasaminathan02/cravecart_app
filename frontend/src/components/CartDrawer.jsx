@@ -1,11 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
-import {
-  FALLBACK_IMAGE,
-  PRODUCTS,
-  formatINR,
-} from '../data/products';
+import { Minus, Plus, ShoppingBag, Tag, Trash2, X } from 'lucide-react';
+import { FALLBACK_IMAGE, PRODUCTS, formatINR } from '../data/products';
 import { FREE_DELIVERY_THRESHOLD, useCart } from '../context/CartContext';
 import CheckoutModal from './CheckoutModal';
 
@@ -13,6 +9,7 @@ export default function CartDrawer() {
   const {
     cart,
     totals,
+    appliedCoupon,
     isDrawerOpen,
     drawerView,
     setDrawerView,
@@ -20,9 +17,13 @@ export default function CartDrawer() {
     updateQuantity,
     removeFromCart,
     clearCart,
+    applyCoupon,
+    removeCoupon,
     showToast,
   } = useCart();
 
+  const [couponInput, setCouponInput] = useState('');
+  const [couponFeedback, setCouponFeedback] = useState('');
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -37,6 +38,13 @@ export default function CartDrawer() {
   if (!isDrawerOpen) return null;
 
   const remainingForFree = Math.max(0, FREE_DELIVERY_THRESHOLD - totals.subtotal);
+
+  const handleApplyCoupon = (e) => {
+    e.preventDefault();
+    const res = applyCoupon(couponInput);
+    setCouponFeedback(res.message);
+    if (res.ok) setCouponInput('');
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -78,7 +86,7 @@ export default function CartDrawer() {
                   </div>
                   <h3 className="font-display text-xl font-bold text-choco-dark">Your cart is empty</h3>
                   <p className="mt-2 text-sm text-muted">
-                    Looks like you haven&apos;t added any treats yet. Explore our freshly baked menu to get started.
+                    Explore our freshly baked pastries, chocolates, cakes, and beverages to get started.
                   </p>
                   <button
                     type="button"
@@ -105,12 +113,10 @@ export default function CartDrawer() {
                       : `Add ${formatINR(remainingForFree)} more for free delivery`}
                   </div>
 
-                  <ul className="mb-5 flex flex-col gap-3">
+                  <ul className="mb-4 flex flex-col gap-3">
                     {cart.map((item) => {
                       const product = PRODUCTS.find((p) => p.id === item.id);
                       if (!product) return null;
-                      const lineTotal = product.price * item.quantity;
-
                       return (
                         <li
                           key={product.id}
@@ -120,9 +126,7 @@ export default function CartDrawer() {
                             src={product.image}
                             alt={product.name}
                             onError={(e) => {
-                              if (e.currentTarget.src !== FALLBACK_IMAGE) {
-                                e.currentTarget.src = FALLBACK_IMAGE;
-                              }
+                              if (e.currentTarget.src !== FALLBACK_IMAGE) e.currentTarget.src = FALLBACK_IMAGE;
                             }}
                             className="h-16 w-16 rounded-lg object-cover"
                           />
@@ -139,9 +143,7 @@ export default function CartDrawer() {
                               >
                                 <Minus className="h-3 w-3" />
                               </button>
-                              <span className="min-w-[24px] text-center text-xs font-bold">
-                                {item.quantity}
-                              </span>
+                              <span className="min-w-[24px] text-center text-xs font-bold">{item.quantity}</span>
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(product.id, 1)}
@@ -154,7 +156,9 @@ export default function CartDrawer() {
                           </div>
 
                           <div className="flex flex-col items-end gap-2">
-                            <span className="text-sm font-bold text-choco">{formatINR(lineTotal)}</span>
+                            <span className="text-sm font-bold text-choco">
+                              {formatINR(product.price * item.quantity)}
+                            </span>
                             <button
                               type="button"
                               onClick={() => removeFromCart(product.id)}
@@ -169,11 +173,51 @@ export default function CartDrawer() {
                     })}
                   </ul>
 
+                  {/* Coupon Box */}
+                  <div className="mb-4 rounded-xl border border-borderSoft bg-white p-3.5">
+                    <form onSubmit={handleApplyCoupon} className="flex gap-2">
+                      <div className="relative flex-1">
+                        <Tag className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
+                        <input
+                          type="text"
+                          value={couponInput}
+                          onChange={(e) => setCouponInput(e.target.value)}
+                          placeholder="Coupon (CRAVE10 / SWEET50)"
+                          aria-label="Coupon code"
+                          className="w-full rounded-full border border-borderSoft bg-cream py-1.5 pl-8 pr-3 text-xs outline-none focus:border-choco"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        className="rounded-full bg-choco px-4 py-1.5 text-xs font-semibold text-cream hover:bg-choco-dark"
+                      >
+                        Apply
+                      </button>
+                    </form>
+                    {appliedCoupon && (
+                      <div className="mt-2 flex items-center justify-between text-xs font-semibold text-[#2a6f4e]">
+                        <span>Applied: {appliedCoupon}</span>
+                        <button type="button" onClick={removeCoupon} className="underline">
+                          Remove
+                        </button>
+                      </div>
+                    )}
+                    {couponFeedback && !appliedCoupon && (
+                      <p className="mt-1.5 text-[11px] font-medium text-[#b9382c]">{couponFeedback}</p>
+                    )}
+                  </div>
+
                   <div className="mt-auto rounded-2xl border border-borderSoft bg-white p-5">
                     <div className="mb-2 flex justify-between text-sm text-muted">
                       <span>Subtotal</span>
                       <span>{formatINR(totals.subtotal)}</span>
                     </div>
+                    {totals.discount > 0 && (
+                      <div className="mb-2 flex justify-between text-sm font-semibold text-[#2a6f4e]">
+                        <span>Discount ({appliedCoupon})</span>
+                        <span>-{formatINR(totals.discount)}</span>
+                      </div>
+                    )}
                     <div className="mb-3 flex justify-between text-sm text-muted">
                       <span>Delivery Fee</span>
                       <span>{totals.deliveryFee === 0 ? 'FREE' : formatINR(totals.deliveryFee)}</span>

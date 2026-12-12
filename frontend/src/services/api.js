@@ -1,39 +1,32 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+import axios from 'axios';
 
-async function requestJSON(path, options = {}) {
-  const resp = await fetch(`${API_BASE}${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
-    ...options,
+const client = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL || '',
+  timeout: 15000,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+export async function fetchHealth() {
+  const { data } = await client.get('/health');
+  return data;
+}
+
+export async function fetchProducts(params = {}) {
+  const { data } = await client.get('/api/products', { params });
+  return data;
+}
+
+export async function fetchFaqs() {
+  const { data } = await client.get('/api/faqs');
+  return data;
+}
+
+export async function sendChatMessage(message, category = null) {
+  const { data } = await client.post('/api/chat', {
+    message,
+    ...(category ? { category } : {}),
   });
-
-  if (!resp.ok) {
-    let detail = `HTTP ${resp.status}`;
-    try {
-      const body = await resp.json();
-      if (body?.detail) detail = body.detail;
-    } catch {
-      // ignore non-JSON error body
-    }
-    throw new Error(detail);
-  }
-
-  return resp.json();
-}
-
-export function fetchHealth() {
-  return requestJSON('/api/health');
-}
-
-export function fetchKnowledgeStatus() {
-  return requestJSON('/api/knowledge/status');
-}
-
-export function sendChatMessage(message) {
-  return requestJSON('/api/chat', {
-    method: 'POST',
-    body: JSON.stringify({ message }),
-  });
+  return data;
 }
