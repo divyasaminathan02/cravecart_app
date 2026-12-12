@@ -32,3 +32,14 @@ chroma_db/
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Deployment exclusions
+.venv/
+venv/
+**/__pycache__/
+*.pyc
+**/.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+.env
+backend/.env

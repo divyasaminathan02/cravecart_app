@@ -42,6 +42,13 @@ export default function Menu() {
     setSelectedProduct(product);
   };
 
+  const handleSearchChange = (value) => {
+    setSearchQuery(value);
+    const next = new URLSearchParams(searchParams);
+    if (value.trim()) next.set('search', value);
+    else next.delete('search');
+    setSearchParams(next, { replace: true });
+  };
   const handleCategoryChange = (cat) => {
     setActiveCategory(cat);
     const next = new URLSearchParams(searchParams);
@@ -103,7 +110,7 @@ export default function Menu() {
             <input
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search pastries, chocolates, ingredients..."
               aria-label="Search menu items"
               className="w-full rounded-full border border-borderSoft bg-white py-2.5 pl-10 pr-4 text-sm outline-none focus:border-choco"
